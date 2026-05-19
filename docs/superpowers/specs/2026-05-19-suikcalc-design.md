@@ -107,7 +107,7 @@ Split 레이아웃: 좌측 38% 입력 패널, 우측 62% 결과+차트 패널.
 | `Inputs` | `src/components/Inputs.tsx` | 4개 `<Slider>` 배치. `live`, `onChange(field, value)`. |
 | `Slider` | `src/components/Slider.tsx` | label·min·max·step·unit를 받는 재사용 슬라이더. native `<input type="range">` + 숫자 입력 동기화. |
 | `SnapshotBar` | `src/components/SnapshotBar.tsx` | "스냅샷 저장 / 해제 / 복원" 버튼. snapshot 존재 여부로 disabled 토글. |
-| `Results` | `src/components/Results.tsx` | 3개 카드(최종·원금·수익). 스냅샷 활성 시 Δ 표시. |
+| `Results` | `src/components/Results.tsx` | 3개 카드(최종·원금·수익). 스냅샷 활성 시 각 카드에 Δ = live − snapshot 표시(양수는 녹색·▲, 음수는 빨강·▼). |
 | `GrowthChart` | `src/components/GrowthChart.tsx` | Recharts `LineChart`. live=실선, snapshot=회색 점선. |
 | `useScenario` | `src/state/useScenario.ts` | `useReducer` 훅. 액션: `setField`, `takeSnapshot`, `clearSnapshot`, `restoreSnapshot`. |
 | `calc` | `src/domain/calc.ts` | 순수 함수: `simulate(params): Point[]`, `summary(params): Totals`. |
@@ -133,7 +133,9 @@ suikcalc/
 │   │   └── GrowthChart.tsx
 │   ├── domain/
 │   │   ├── calc.ts
-│   │   └── calc.test.ts
+│   │   ├── calc.test.ts
+│   │   ├── format.ts
+│   │   └── format.test.ts
 │   └── state/
 │       └── useScenario.ts
 ├── index.html
@@ -220,6 +222,10 @@ function summary(p: Params): Totals {
 
 수익률을 월 환산할 때 단순히 `r/12`가 아니라 `(1+r)^(1/12) - 1`을 쓰는 이유: 연 수익률 표기(annual effective rate)와 월 복리 누적이 정확히 일치하도록.
 
+### 표시 포맷
+
+금액은 한국식 만·억 단위로 표기(예: `12,340만`, `1.23억`). 차트 툴팁·결과 카드 모두 동일 포매터 사용 — `src/domain/format.ts`에 단일 함수로 두어 일관성 보장.
+
 ## 10. 성능
 
 - 최대 시리즈 길이: 50년 × 12 = 600 포인트. Recharts·useMemo로 충분.
@@ -232,7 +238,7 @@ function summary(p: Params): Totals {
 |---|---|
 | 슬라이더 값 | UI가 min/max 강제 — 처리 불필요 |
 | 숫자 입력 직접 타이핑 | `onBlur`에서 clamp. NaN → min. |
-| `years = 0` | 시리즈 길이 1. 자연스럽게 처리됨. (min을 1로 두어 발생 자체 차단) |
+| `years = 0` | min=1로 슬라이더·입력 단계에서 차단. (`simulate()` 자체는 길이 1 시리즈를 반환해 안전하나 UI에서 도달 불가) |
 | `annualRate = 0` | 월 이율 0, 단순 적립. 정상. |
 | 음수 수익률 | min `-20%`로 자연스럽게 지원. |
 | Electron 메인 크래시 | 별도 처리 없음. 로그는 콘솔. |
@@ -252,6 +258,11 @@ function summary(p: Params): Totals {
   - 음수 수익률에서 값이 감소
 - `summary`:
   - `finalValue = totalContributed + totalInterest` (불변식)
+- `format`:
+  - 1만 미만 → 그대로 (예: `8,500`)
+  - 1만 이상 1억 미만 → `X,XXX만`
+  - 1억 이상 → `X.XX억`
+  - 음수 부호 보존
 
 **작성하지 않는 테스트:**
 - 컴포넌트 렌더(React Testing Library) — MVP 비용 대비 효용 낮음
