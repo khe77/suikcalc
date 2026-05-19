@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { simulate, type Params } from './calc';
+import { simulate, summary, type Params } from './calc';
 
 const base: Params = { principal: 1_000_000, monthly: 0, annualRate: 0, years: 1 };
 
@@ -41,5 +41,21 @@ describe('simulate', () => {
   test('contributed equals principal + monthly * months', () => {
     const out = simulate({ principal: 500_000, monthly: 50_000, annualRate: 7, years: 2 });
     expect(out.at(-1)!.contributed).toBe(500_000 + 50_000 * 24);
+  });
+});
+
+describe('summary', () => {
+  test('returns finalValue + totals consistent with simulate', () => {
+    const p: Params = { principal: 1_000_000, monthly: 50_000, annualRate: 7, years: 10 };
+    const s = summary(p);
+    const series = simulate(p);
+    expect(s.finalValue).toBeCloseTo(series.at(-1)!.value, 6);
+    expect(s.totalContributed).toBe(series.at(-1)!.contributed);
+  });
+
+  test('invariant: finalValue = totalContributed + totalInterest', () => {
+    const p: Params = { principal: 5_000_000, monthly: 100_000, annualRate: 6, years: 20 };
+    const s = summary(p);
+    expect(s.finalValue).toBeCloseTo(s.totalContributed + s.totalInterest, 6);
   });
 });

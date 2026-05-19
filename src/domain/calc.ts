@@ -24,3 +24,19 @@ export function simulate(p: Params): Point[] {
   }
   return out;
 }
+
+export type Totals = {
+  finalValue: number;
+  totalContributed: number;
+  totalInterest: number;
+};
+
+export function summary(p: Params): Totals {
+  const series = simulate(p);
+  const last = series[series.length - 1];
+  return {
+    finalValue: last.value,
+    totalContributed: last.contributed,
+    totalInterest: last.value - last.contributed,
+  };
+}
