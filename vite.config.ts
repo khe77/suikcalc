@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   base: './', // important: Electron loads via file://
-  server: { port: 5173, strictPort: true },
+  server: { port: 3000, strictPort: true },
   build: { outDir: 'dist', emptyOutDir: true },
   test: {
     environment: 'jsdom',

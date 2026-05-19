@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-- `npm run dev` — `concurrently` runs Vite (port 5173) + Electron pointing at it. Hot-reload for the renderer.
+- `npm run dev` — `concurrently` runs Vite (port 3000) + Electron pointing at it. Hot-reload for the renderer.
 - `npm run build` — Vite → `dist/`. No `tsc` step in build (esbuild transpiles); use `npm run typecheck` separately.
 - `npm test` — Vitest (jsdom env). MVP suite is 20 tests across `src/domain/{calc,format}` and `src/state/useScenario`.
 - `npm run typecheck` — `tsc --noEmit`. Root tsconfig covers only `src/`.
@@ -38,12 +38,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 taskkill //F //IM electron.exe
-# Then find any Node still holding :5173
-netstat -ano | findstr :5173
+# Then find any Node still holding :3000
+netstat -ano | findstr :3000
 taskkill //F //PID <pid>
 ```
 
-This matters because `strictPort: true` makes the next `npm run dev` fail if 5173 is still bound. Check with `netstat -ano | findstr :5173` before re-launching.
+This matters because `strictPort: true` makes the next `npm run dev` fail if 3000 is still bound. Check with `netstat -ano | findstr :3000` before re-launching.
 
 ## Docs
 

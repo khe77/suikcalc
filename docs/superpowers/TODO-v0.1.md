@@ -12,9 +12,9 @@ MVP 스코프는 완전히 완료. 아래는 다음 사이클에서 다룰 후�
 - **How**:
   ```html
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:5173 http://localhost:5173; font-src 'self' data:">
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:3000 http://localhost:3000; font-src 'self' data:">
   ```
-  `ws://localhost:5173` 허용은 Vite HMR 때문. 프로덕션 빌드는 더 좁힐 수 있음.
+  `ws://localhost:3000` 허용은 Vite HMR 때문. 프로덕션 빌드는 더 좁힐 수 있음.
 - **Done**: Electron DevTools에 CSP 경고 사라짐.
 - **Files**: `index.html`
 
