@@ -87,3 +87,32 @@ html, body, #root {
   background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px;
   padding: 12px; min-height: 320px;
 }
+
+/* Chart tooltip (custom) */
+.chart-tooltip {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 160px;
+}
+.chart-tooltip-label {
+  font-size: 11px; color: #6b7280; margin-bottom: 6px;
+}
+.chart-tooltip-block + .chart-tooltip-block { margin-top: 6px; }
+.chart-tooltip-row {
+  display: flex; align-items: center; gap: 6px;
+}
+.chart-tooltip-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.chart-tooltip-name { color: #4b5563; }
+.chart-tooltip-value {
+  margin-left: auto; font-weight: 600; color: #111827;
+}
+.chart-tooltip-detail {
+  font-size: 11px; color: #6b7280; margin-left: 14px; margin-top: 2px;
+}
