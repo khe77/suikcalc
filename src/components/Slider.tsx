@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 
 type Props = {
   label: string;
@@ -12,6 +12,8 @@ type Props = {
 };
 
 export default function Slider({ label, unit, min, max, step, value, format, onChange }: Props) {
+  const id = useId();
+
   // Local string state so user can type freely; commits on blur.
   const [text, setText] = useState(String(value));
   useEffect(() => { setText(String(value)); }, [value]);
@@ -26,7 +28,7 @@ export default function Slider({ label, unit, min, max, step, value, format, onC
   return (
     <div className="slider">
       <div className="slider-row">
-        <label className="slider-label">{label}</label>
+        <label htmlFor={id} className="slider-label">{label}</label>
         <div className="slider-readout">
           <span className="slider-display">{display}</span>
           <span className="slider-unit">{unit}</span>
@@ -34,11 +36,13 @@ export default function Slider({ label, unit, min, max, step, value, format, onC
       </div>
       <input
         type="range"
+        id={id}
         min={min}
         max={max}
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        aria-valuetext={`${display} ${unit}`}
         className="slider-range"
       />
       <input
@@ -50,6 +54,7 @@ export default function Slider({ label, unit, min, max, step, value, format, onC
         onChange={(e) => setText(e.target.value)}
         onBlur={commitText}
         onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+        aria-label={`${label} (숫자 직접 입력)`}
         className="slider-number"
       />
     </div>
