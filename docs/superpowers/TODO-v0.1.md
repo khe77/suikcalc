@@ -1,7 +1,7 @@
 # suikcalc — v0.1 Follow-up Backlog
 
 작성일: 2026-05-19 (MVP 머지 직후 wrap 세션에서 생성)
-최종 갱신: 2026-05-20 (a11y · smoke test · 차트/Inputs 폴리시 반영)
+최종 갱신: 2026-05-20 (Medium 전체 완료 — Low priority만 잔존)
 
 코드의 TODO/FIXME 마커가 아니라 최종 holistic 리뷰 + 후속 보안·라이선스 감사에서 도출된 v0.1 폴리시. ✅ 표시는 갱신 시점에 처리 완료된 것.
 
@@ -13,17 +13,9 @@
 
 ---
 
-## Medium priority — 코드 위생 / UX 정리
+## Medium priority
 
-### 1. `simulate()` 호이스팅 via useMemo (M — 3파일 props 변경)
-- **What**: 슬라이더 1틱당 `simulate()` 4회 호출 (Results 2 + GrowthChart 2). 각 <1ms로 성능 문제는 아니지만 아키텍처 명확성.
-- **How**: `App.tsx`에서 `useMemo(() => simulate(live), [live])`로 시리즈 산출 → Results/GrowthChart는 순수 presentational props로 받음.
-- **Files**: `src/App.tsx`, `src/components/Results.tsx`, `src/components/GrowthChart.tsx`
-
-### 2. GrowthChart Tooltip 강화 (S — Tooltip prop)
-- **What**: 현재 Tooltip이 `value` 한 줄만. `Point.withdrawn`이 추가됐으니 적립/출금 내역도 표시 가능.
-- **How**: 커스텀 `<CustomTooltip>` 컴포넌트로 month별 `value`, `contributed`, `withdrawn` 분리 표시.
-- **Files**: `src/components/GrowthChart.tsx`
+(Medium 항목 모두 완료 — 아래 ✅ 섹션 참조.)
 
 ---
 
@@ -82,6 +74,8 @@
 | GrowthChart `<ReferenceLine y={0}>` — 자산 고갈 시 0선 강조 (음수 데이터 있을 때만) | `619804e` |
 | Inputs 3그룹화 (적립 / 출금 / 시장·기간) — 6 슬라이더 시각 정리 | `4f28fb1` |
 | 미사용 dev deps 정리 — `@testing-library/react`+`jsdom`가 App smoke test에서 실제 사용되므로 유지 결정 (드롭 X) | — |
+| `simulate()` 호이스팅 — App.tsx에서 useMemo로 시리즈+totals 1회 산출, Results/GrowthChart는 presentational props로 변경. 새 `totalsFromSeries()` 헬퍼 분리. 슬라이더당 simulate 호출 4→2 | `e51e8f8` |
+| GrowthChart 커스텀 Tooltip — month별 자산·적립·출금 분리 표시, 스냅샷도 같은 형식, withdrawn=0이면 출금 줄 숨김 | `4258c4c` |
 
 추가로 이번 세션에서 만들고 검증한 것:
 - Windows 인스톨러 빌드 검증 (`dist/suikcalc Setup 0.0.1.exe` 203 MB) + 5개 라이선스 파일 정확히 동봉
