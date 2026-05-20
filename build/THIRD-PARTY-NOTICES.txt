@@ -1,0 +1,81 @@
+================================================================
+THIRD-PARTY NOTICES for suikcalc
+================================================================
+
+This software incorporates components from third parties. Their
+licenses and required notices are reproduced below.
+
+For an exhaustive machine-generated list of every npm dependency
+shipped with this installer and its license, see the bundled file
+THIRD-PARTY-LICENSES.txt.
+
+----------------------------------------------------------------
+1. FFmpeg
+----------------------------------------------------------------
+
+This software bundles ffmpeg.dll, a build of the FFmpeg multimedia
+library project (<https://ffmpeg.org>).
+
+FFmpeg is licensed under the GNU Lesser General Public License,
+version 2.1 or later. The full license text is available at:
+<https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt>
+
+FFmpeg source code is available at:
+<https://ffmpeg.org/download.html>
+<https://github.com/FFmpeg/FFmpeg>
+
+The bundled ffmpeg.dll is a separate, dynamically-linked library.
+End users may replace it with a different FFmpeg build of their
+choosing without modifying the suikcalc application, in accordance
+with section 6 of the LGPL v2.1.
+
+----------------------------------------------------------------
+2. Electron
+----------------------------------------------------------------
+
+This software is built on the Electron framework
+(<https://www.electronjs.org>), licensed under the MIT License.
+
+The full Electron license text is included with this installation
+in the file LICENSE.electron.txt.
+
+Copyright (c) Electron contributors
+Copyright (c) 2013-2020 GitHub Inc.
+
+----------------------------------------------------------------
+3. Chromium
+----------------------------------------------------------------
+
+This software embeds Chromium (<https://www.chromium.org>), which
+is composed of many subcomponents licensed under various open-source
+licenses (primarily BSD-3-Clause and MIT).
+
+The full Chromium third-party license text is included with this
+installation in the file LICENSES.chromium.html.
+
+----------------------------------------------------------------
+4. Node.js
+----------------------------------------------------------------
+
+Electron embeds Node.js (<https://nodejs.org>), licensed under the
+MIT License. Node.js's license is reproduced within
+LICENSE.electron.txt.
+
+----------------------------------------------------------------
+5. npm Dependencies
+----------------------------------------------------------------
+
+The user-facing JavaScript bundle includes numerous open-source
+libraries (React, Recharts, D3, etc.), all licensed under permissive
+terms (MIT, ISC, BSD, Apache-2.0).
+
+The full list, with version and license, is available in
+THIRD-PARTY-LICENSES.txt.
+
+----------------------------------------------------------------
+6. suikcalc
+----------------------------------------------------------------
+
+The suikcalc application itself is licensed under the MIT License.
+See LICENSE (in the source repository) or the project's
+documentation.
