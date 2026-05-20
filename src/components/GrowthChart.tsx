@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Legend,
+  Tooltip, ResponsiveContainer, Legend, ReferenceLine,
 } from 'recharts';
 import type { Params } from '../domain/calc';
 import { simulate } from '../domain/calc';
@@ -28,6 +28,13 @@ export default function GrowthChart({ live, snapshot }: Props) {
     return rows;
   }, [live, snapshot]);
 
+  // Only show the 0-line when withdrawal could plausibly drive value below it,
+  // otherwise it sits invisibly at the chart's bottom edge and adds clutter.
+  const showZeroLine = useMemo(
+    () => data.some((r) => r.live < 0 || (r.snapshot !== undefined && r.snapshot < 0)),
+    [data],
+  );
+
   return (
     <div className="chart">
       <ResponsiveContainer width="100%" height="100%" minHeight={320}>
@@ -47,6 +54,10 @@ export default function GrowthChart({ live, snapshot }: Props) {
             }}
           />
           <Legend />
+          {showZeroLine && (
+            <ReferenceLine y={0} stroke="#dc2626" strokeDasharray="2 4"
+                           label={{ value: '자산 0', position: 'insideLeft', fill: '#dc2626', fontSize: 11 }} />
+          )}
           <Line type="monotone" dataKey="live" name="현재" stroke="#2563eb"
                 strokeWidth={2} dot={false} isAnimationActive={false} />
           {snapshot && (
