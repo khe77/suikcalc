@@ -1,60 +1,26 @@
 # suikcalc — v0.1 Follow-up Backlog
 
 작성일: 2026-05-19 (MVP 머지 직후 wrap 세션에서 생성)
-최종 갱신: 2026-05-20
+최종 갱신: 2026-05-20 (a11y · smoke test · 차트/Inputs 폴리시 반영)
 
 코드의 TODO/FIXME 마커가 아니라 최종 holistic 리뷰 + 후속 보안·라이선스 감사에서 도출된 v0.1 폴리시. ✅ 표시는 갱신 시점에 처리 완료된 것.
 
 ---
 
-## High priority — 다음 세션에서 가장 먼저
+## High priority
 
-### 1. Slider 접근성 (S — 컴포넌트 1개, 2~3줄)
-- **What**: `Slider.tsx`의 `<label>`이 `htmlFor`로 input과 연결되지 않음. `<input type="range">`에 `aria-valuetext` 없음.
-- **Why**: 키보드/스크린리더 사용자에겐 기능적 결함. 폴리시가 아니라 correctness 이슈.
-- **How**:
-  ```tsx
-  import { useId } from 'react';
-  const id = useId();
-  // <label htmlFor={id}>{label}</label>
-  // <input type="range" id={id} aria-valuetext={`${display} ${unit}`} ... />
-  // 두 번째 input(number)은 aria-label로 별도 명명
-  ```
-- **Done**: 6개 슬라이더 모두 label-input 결합, aria-valuetext 동작.
-- **Files**: `src/components/Slider.tsx`
-
-### 2. App smoke test (M — 1~2시간)
-- **What**: `<App />` 렌더 후 카드 제목 4개와 스냅샷 토글 동작 확인하는 컴포넌트 테스트.
-- **Why**: 도메인 26개 + 리듀서 테스트는 탄탄하지만 컴포넌트 wiring 리그레션 잡기 어려움. 한 개라도 있으면 큰 보험.
-- **How**: `src/App.test.tsx` 생성. `@testing-library/react`로 render, "최종 평가액"·"총 원금"·"총 수익"·"총 출금액" 텍스트 존재 확인, "스냅샷으로 복원" 버튼이 처음엔 disabled, "스냅샷 저장" 클릭 후 enabled로 바뀌는지 검증.
-- **Done**: `npm test` 27+ 통과.
-- **Files**: `src/App.test.tsx` (신규)
+(High 항목 모두 완료 — 아래 ✅ 섹션 참조.)
 
 ---
 
 ## Medium priority — 코드 위생 / UX 정리
 
-### 3. 미사용 dev 의존성 정리 (S — 결정 후 1줄)
-- **What**: `@testing-library/react`, `jsdom` 설치돼 있으나 컴포넌트 렌더 테스트 0개. 위 #2 smoke test 결정에 종속.
-- **How**: #2 안 한다면 둘 다 제거. 한다면 둘 다 유지.
-- **Files**: `package.json`
-
-### 4. `simulate()` 호이스팅 via useMemo (M — 3파일 props 변경)
+### 1. `simulate()` 호이스팅 via useMemo (M — 3파일 props 변경)
 - **What**: 슬라이더 1틱당 `simulate()` 4회 호출 (Results 2 + GrowthChart 2). 각 <1ms로 성능 문제는 아니지만 아키텍처 명확성.
 - **How**: `App.tsx`에서 `useMemo(() => simulate(live), [live])`로 시리즈 산출 → Results/GrowthChart는 순수 presentational props로 받음.
 - **Files**: `src/App.tsx`, `src/components/Results.tsx`, `src/components/GrowthChart.tsx`
 
-### 5. Inputs 6-slider 시각적 구분선 (S — CSS만)
-- **What**: 출금 단계 기능 추가로 슬라이더가 4→6개로 늘어남. 한 패널에 6개는 살짝 빡빡.
-- **How**: `<div className="input-group">` 래퍼로 적립(principal/monthly/contributionYears) ↔ 출금(withdrawal) ↔ 시장/기간(annualRate/years) 3그룹으로 묶고 CSS로 구분선·여백 추가.
-- **Files**: `src/components/Inputs.tsx`, `src/App.css`
-
-### 6. GrowthChart 자산 고갈 시각화 (S — 라인 1개)
-- **What**: 출금 단계가 자산을 음수로 보내면 차트가 0 아래로 떨어짐. 0선이 시각적으로 강조되면 "언제 바닥났는지" 한눈에.
-- **How**: `<ReferenceLine y={0} stroke="#dc2626" strokeDasharray="2 4" />` 추가 (Recharts).
-- **Files**: `src/components/GrowthChart.tsx`
-
-### 7. GrowthChart Tooltip 강화 (S — Tooltip prop)
+### 2. GrowthChart Tooltip 강화 (S — Tooltip prop)
 - **What**: 현재 Tooltip이 `value` 한 줄만. `Point.withdrawn`이 추가됐으니 적립/출금 내역도 표시 가능.
 - **How**: 커스텀 `<CustomTooltip>` 컴포넌트로 month별 `value`, `contributed`, `withdrawn` 분리 표시.
 - **Files**: `src/components/GrowthChart.tsx`
@@ -111,6 +77,11 @@
 | 앱 아이콘 생성 — SVG 소스 + multi-size .ico/.png + electron-builder 연동 | `1387586` |
 | 인출 단계 기능 (적립 기간 + 월 출금액 + 4번째 결과 카드) | `73189bd` merge of `5c36f54`, `b847b48`, `6707fbc` |
 | dev 포트 5173 → 3000 | `dba76e6` |
+| Slider a11y (`htmlFor`/`useId` + `aria-valuetext` + `aria-label`) | `521c56e` |
+| App smoke test (`src/App.test.tsx` — 4 카드 + 스냅샷 라이프사이클, ResizeObserver 폴리필) | `57257bd` |
+| GrowthChart `<ReferenceLine y={0}>` — 자산 고갈 시 0선 강조 (음수 데이터 있을 때만) | `619804e` |
+| Inputs 3그룹화 (적립 / 출금 / 시장·기간) — 6 슬라이더 시각 정리 | `4f28fb1` |
+| 미사용 dev deps 정리 — `@testing-library/react`+`jsdom`가 App smoke test에서 실제 사용되므로 유지 결정 (드롭 X) | — |
 
 추가로 이번 세션에서 만들고 검증한 것:
 - Windows 인스톨러 빌드 검증 (`dist/suikcalc Setup 0.0.1.exe` 203 MB) + 5개 라이선스 파일 정확히 동봉
