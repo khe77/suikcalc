@@ -1,0 +1,47 @@
+# Dependabot configuration for suikcalc.
+#
+# Activates automatically when this repo is hosted on GitHub.
+# Until then this file is documentation of intent.
+#
+# Docs: https://docs.github.com/en/code-security/dependabot
+
+version: 2
+updates:
+  # npm packages — weekly batched PRs grouped by ecosystem area
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # Bundle React + types together so versions stay in lockstep
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      # Build tooling — usually safe to roll up
+      build-tools:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+          - "typescript"
+          - "electron-builder"
+      # Test tooling
+      test-tools:
+        patterns:
+          - "vitest"
+          - "@testing-library/*"
+          - "jsdom"
+    # Electron itself is intentionally NOT auto-PR'd — major versions can break
+    # security defaults (sandbox, contextIsolation behavior). Review by hand.
+    ignore:
+      - dependency-name: "electron"
+        update-types: ["version-update:semver-major"]
+
+  # GitHub Actions workflows (when added) — keep CI infra current
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -12,6 +12,7 @@
     "dev:electron": "wait-on http://localhost:3000 && cross-env NODE_ENV=development electron .",
     "dev": "concurrently -k -n vite,electron -c blue,green \"npm:dev:vite\" \"npm:dev:electron\"",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
     "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -22,19 +23,37 @@
   "build": {
     "appId": "com.suikcalc.app",
     "productName": "suikcalc",
+    "afterPack": "build/fuses.cjs",
     "files": [
       "dist/**/*",
       "electron/**/*",
       "build/icon.png"
     ],
     "extraResources": [
-      { "from": "LICENSE", "to": "LICENSE.txt" },
-      { "from": "build/THIRD-PARTY-NOTICES.txt", "to": "THIRD-PARTY-NOTICES.txt" },
-      { "from": "build/THIRD-PARTY-LICENSES.txt", "to": "THIRD-PARTY-LICENSES.txt" }
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "build/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "build/THIRD-PARTY-LICENSES.txt",
+        "to": "THIRD-PARTY-LICENSES.txt"
+      }
     ],
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "suikcalc"
     },
     "mac": {
       "target": "dmg",
@@ -50,6 +69,8 @@
     "recharts": "^3.8.1"
   },
   "devDependencies": {
+    "@electron/fuses": "^2.1.1",
+    "@eslint/js": "^10.0.1",
     "@resvg/resvg-js": "^2.6.2",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^25.9.0",
@@ -60,10 +81,14 @@
     "cross-env": "^10.1.0",
     "electron": "^42.1.0",
     "electron-builder": "^26.8.1",
+    "eslint": "^10.4.0",
+    "eslint-plugin-security": "^4.0.0",
+    "globals": "^17.6.0",
     "jsdom": "^29.1.1",
     "license-checker": "^25.0.1",
     "png-to-ico": "^3.0.1",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.4",
     "vite": "^8.0.13",
     "vitest": "^4.1.6",
     "wait-on": "^9.0.10"

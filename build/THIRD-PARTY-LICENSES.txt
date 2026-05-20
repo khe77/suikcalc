@@ -7,7 +7,7 @@ dependency tree. It lists every production dependency bundled
 with the suikcalc installer along with its license terms.
 
 Total packages: 45
-Generated: 2026-05-20T02:10:38.773Z
+Generated: 2026-05-20T03:58:49.046Z
 
 ----------------------------------------------------------------
 License summary
