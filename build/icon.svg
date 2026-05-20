@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background, blue gradient -->
+  <rect x="0" y="0" width="512" height="512" rx="96" ry="96" fill="url(#bg)"/>
+
+  <!-- Subtle baseline -->
+  <line x1="64" y1="416" x2="448" y2="416"
+        stroke="#ffffff" stroke-opacity="0.25"
+        stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Ascending line chart (4 segments, steepening = compound growth feel) -->
+  <polyline
+    points="80,392 176,328 272,252 368,144"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="40"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <!-- Endpoint dot -->
+  <circle cx="368" cy="144" r="32" fill="#ffffff"/>
+</svg>
