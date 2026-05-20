@@ -18,6 +18,7 @@
     "test:watch": "vitest",
     "icon": "node build/generate-icon.cjs",
     "licenses": "node build/generate-licenses.cjs",
+    "kill-dev": "powershell -ExecutionPolicy Bypass -File scripts/kill-dev.ps1",
     "package": "npm run licenses && npm run build && electron-builder"
   },
   "build": {
