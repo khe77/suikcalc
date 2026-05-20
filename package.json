@@ -20,7 +20,8 @@
     "productName": "suikcalc",
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "build/icon.png"
     ],
     "win": {
       "target": "nsis",
