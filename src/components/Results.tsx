@@ -44,6 +44,8 @@ export default function Results({ live, snapshot }: Props) {
             delta={delta(liveS.totalContributed, snapS?.totalContributed)} />
       <Card title="총 수익" value={liveS.totalInterest}
             delta={delta(liveS.totalInterest, snapS?.totalInterest)} />
+      <Card title="총 출금액" value={liveS.totalWithdrawn}
+            delta={delta(liveS.totalWithdrawn, snapS?.totalWithdrawn)} />
     </div>
   );
 }

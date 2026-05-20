@@ -28,6 +28,21 @@ export default function Inputs({ live, onChange }: Props) {
         onChange={(v) => onChange('monthly', v)}
       />
       <Slider
+        label="적립 기간"
+        unit="년"
+        {...RANGES.contributionYears}
+        value={live.contributionYears}
+        onChange={(v) => onChange('contributionYears', v)}
+      />
+      <Slider
+        label="월 출금액"
+        unit="원"
+        {...RANGES.withdrawal}
+        value={live.withdrawal}
+        format={formatKRW}
+        onChange={(v) => onChange('withdrawal', v)}
+      />
+      <Slider
         label="연 수익률"
         unit="%"
         {...RANGES.annualRate}
@@ -36,7 +51,7 @@ export default function Inputs({ live, onChange }: Props) {
         onChange={(v) => onChange('annualRate', v)}
       />
       <Slider
-        label="기간"
+        label="총 기간"
         unit="년"
         {...RANGES.years}
         value={live.years}

@@ -47,4 +47,11 @@ describe('reducer', () => {
     const tooLow = reducer(initialScenario, { type: 'setField', field: 'years', value: 0 });
     expect(tooLow.live.years).toBe(1);
   });
+
+  test('setField clamps new withdrawal field at 0 (no negative)', () => {
+    const negative = reducer(initialScenario, { type: 'setField', field: 'withdrawal', value: -100 });
+    expect(negative.live.withdrawal).toBe(0);
+    const tooHigh = reducer(initialScenario, { type: 'setField', field: 'withdrawal', value: 99_999_999 });
+    expect(tooHigh.live.withdrawal).toBe(10_000_000);
+  });
 });
