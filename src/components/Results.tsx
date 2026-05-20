@@ -1,10 +1,9 @@
-import type { Params } from '../domain/calc';
-import { summary } from '../domain/calc';
+import type { Totals } from '../domain/calc';
 import { formatKRW } from '../domain/format';
 
 type Props = {
-  live: Params;
-  snapshot: Params | null;
+  live: Totals;
+  snapshot: Totals | null;
 };
 
 type CardProps = {
@@ -30,22 +29,19 @@ function Card({ title, value, delta }: CardProps) {
 }
 
 export default function Results({ live, snapshot }: Props) {
-  const liveS = summary(live);
-  const snapS = snapshot ? summary(snapshot) : null;
-
   const delta = (a: number, b: number | undefined) =>
-    snapS && b !== undefined ? a - b : null;
+    snapshot && b !== undefined ? a - b : null;
 
   return (
     <div className="results">
-      <Card title="최종 평가액" value={liveS.finalValue}
-            delta={delta(liveS.finalValue, snapS?.finalValue)} />
-      <Card title="총 원금" value={liveS.totalContributed}
-            delta={delta(liveS.totalContributed, snapS?.totalContributed)} />
-      <Card title="총 수익" value={liveS.totalInterest}
-            delta={delta(liveS.totalInterest, snapS?.totalInterest)} />
-      <Card title="총 출금액" value={liveS.totalWithdrawn}
-            delta={delta(liveS.totalWithdrawn, snapS?.totalWithdrawn)} />
+      <Card title="최종 평가액" value={live.finalValue}
+            delta={delta(live.finalValue, snapshot?.finalValue)} />
+      <Card title="총 원금" value={live.totalContributed}
+            delta={delta(live.totalContributed, snapshot?.totalContributed)} />
+      <Card title="총 수익" value={live.totalInterest}
+            delta={delta(live.totalInterest, snapshot?.totalInterest)} />
+      <Card title="총 출금액" value={live.totalWithdrawn}
+            delta={delta(live.totalWithdrawn, snapshot?.totalWithdrawn)} />
     </div>
   );
 }

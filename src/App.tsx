@@ -1,12 +1,27 @@
+import { useMemo } from 'react';
 import { useScenario } from './state/useScenario';
 import Inputs from './components/Inputs';
 import SnapshotBar from './components/SnapshotBar';
 import Results from './components/Results';
 import GrowthChart from './components/GrowthChart';
-import type { Params } from './domain/calc';
+import { simulate, totalsFromSeries, type Params } from './domain/calc';
 
 export default function App() {
   const [scenario, dispatch] = useScenario();
+
+  // Derive series + totals once per render. Children consume the cached
+  // result, avoiding the previous pattern where Results and GrowthChart
+  // each ran simulate() independently (up to 4 calls per slider tick).
+  const liveSeries = useMemo(() => simulate(scenario.live), [scenario.live]);
+  const snapSeries = useMemo(
+    () => (scenario.snapshot ? simulate(scenario.snapshot) : null),
+    [scenario.snapshot],
+  );
+  const liveTotals = useMemo(() => totalsFromSeries(liveSeries), [liveSeries]);
+  const snapTotals = useMemo(
+    () => (snapSeries ? totalsFromSeries(snapSeries) : null),
+    [snapSeries],
+  );
 
   return (
     <div className="app">
@@ -30,8 +45,8 @@ export default function App() {
           />
         </aside>
         <section className="panel-right">
-          <Results live={scenario.live} snapshot={scenario.snapshot} />
-          <GrowthChart live={scenario.live} snapshot={scenario.snapshot} />
+          <Results live={liveTotals} snapshot={snapTotals} />
+          <GrowthChart liveSeries={liveSeries} snapSeries={snapSeries} />
         </section>
       </main>
     </div>

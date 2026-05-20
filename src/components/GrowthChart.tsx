@@ -3,21 +3,18 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Legend, ReferenceLine,
 } from 'recharts';
-import type { Params } from '../domain/calc';
-import { simulate } from '../domain/calc';
+import type { Point } from '../domain/calc';
 import { formatKRW } from '../domain/format';
 
 type Props = {
-  live: Params;
-  snapshot: Params | null;
+  liveSeries: Point[];
+  snapSeries: Point[] | null;
 };
 
 type Row = { month: number; live: number; snapshot?: number };
 
-export default function GrowthChart({ live, snapshot }: Props) {
+export default function GrowthChart({ liveSeries, snapSeries }: Props) {
   const data = useMemo<Row[]>(() => {
-    const liveSeries = simulate(live);
-    const snapSeries = snapshot ? simulate(snapshot) : null;
     const len = Math.max(liveSeries.length, snapSeries?.length ?? 0);
     const rows: Row[] = [];
     for (let i = 0; i < len; i++) {
@@ -26,7 +23,7 @@ export default function GrowthChart({ live, snapshot }: Props) {
       rows.push(row);
     }
     return rows;
-  }, [live, snapshot]);
+  }, [liveSeries, snapSeries]);
 
   // Only show the 0-line when withdrawal could plausibly drive value below it,
   // otherwise it sits invisibly at the chart's bottom edge and adds clutter.
@@ -60,7 +57,7 @@ export default function GrowthChart({ live, snapshot }: Props) {
           )}
           <Line type="monotone" dataKey="live" name="현재" stroke="#2563eb"
                 strokeWidth={2} dot={false} isAnimationActive={false} />
-          {snapshot && (
+          {snapSeries && (
             <Line type="monotone" dataKey="snapshot" name="스냅샷"
                   stroke="#9ca3af" strokeDasharray="6 4" strokeWidth={2}
                   dot={false} isAnimationActive={false} />

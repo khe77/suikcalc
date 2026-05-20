@@ -46,8 +46,7 @@ export type Totals = {
 // totalInterest is the pure market gain accumulated over the lifecycle,
 // independent of how much was withdrawn (so it stays meaningful even after
 // the withdrawal phase pushes finalValue below totalContributed).
-export function summary(p: Params): Totals {
-  const series = simulate(p);
+export function totalsFromSeries(series: Point[]): Totals {
   const last = series[series.length - 1];
   return {
     finalValue: last.value,
@@ -55,4 +54,8 @@ export function summary(p: Params): Totals {
     totalWithdrawn: last.withdrawn,
     totalInterest: last.value + last.withdrawn - last.contributed,
   };
+}
+
+export function summary(p: Params): Totals {
+  return totalsFromSeries(simulate(p));
 }
