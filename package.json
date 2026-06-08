@@ -81,7 +81,7 @@
     "concurrently": "^9.2.1",
     "cross-env": "^10.1.0",
     "electron": "^42.1.0",
-    "electron-builder": "^26.8.1",
+    "electron-builder": "^26.15.2",
     "eslint": "^10.4.0",
     "eslint-plugin-security": "^4.0.0",
     "globals": "^17.6.0",
@@ -90,7 +90,7 @@
     "png-to-ico": "^3.0.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.4",
-    "vite": "^8.0.13",
+    "vite": "^8.0.16",
     "vitest": "^4.1.6",
     "wait-on": "^9.0.10"
   }
